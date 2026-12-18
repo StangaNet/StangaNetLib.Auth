@@ -6,8 +6,8 @@
     <!-- StangaNetLib foundation -->
     <!-- Security: lift transitive Microsoft.Bcl.Cryptography 10.0.2 (Microsoft.IdentityModel.Tokens) above GHSA-jhxf-6qff-p2jg -->
     <PackageVersion Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
-    <PackageVersion Include="StangaNetLib.Caching" Version="1.0.2" />
-    <PackageVersion Include="StangaNetLib.Resilience" Version="1.0.1" />
+    <PackageVersion Include="StangaNetLib.Caching" Version="1.0.3" />
+    <PackageVersion Include="StangaNetLib.Resilience" Version="1.0.2" />
     <!-- Wilson / JWT — JwtBearer is TFM-conditional via VersionOverride in .csproj -->
     <PackageVersion Include="Microsoft.IdentityModel.Tokens" Version="8.25.0" />
     <PackageVersion Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" Version="8.25.0" />
