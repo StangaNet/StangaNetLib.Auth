@@ -3,7 +3,7 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <AssemblyName>StangaNetLib.Auth</AssemblyName>
     <RootNamespace>StangaNetLib.Auth</RootNamespace>
-    <Version>1.2.1</Version>
+    <Version>2.0.0</Version>
     <Description>Self-hosted JWT + refresh, pluggable password hashing (BCrypt / Argon2id), TOTP MFA, login lockout, cache-backed token revocation, optional Auth0 and external IdP exchange (Google, Apple, Facebook, Microsoft). Depends on StangaNetLib.Caching and StangaNetLib.Resilience.</Description>
     <PackageTags>jwt;auth0;authentication;refresh-token;bcrypt;argon2id;totp;mfa;lockout;password;google;apple;facebook;microsoft;oidc;external;aspnetcore;stanganet</PackageTags>
   </PropertyGroup>

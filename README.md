@@ -1,7 +1,7 @@
 # StangaNetLib.Auth
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Auth/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Auth/actions/workflows/main.yml)
-![NuGet](https://img.shields.io/badge/nuget-1.2.1-blue)
+![NuGet](https://img.shields.io/badge/nuget-2.0.0-blue)
 ![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 JWT authentication for ASP.NET Core: self-hosted HMAC-SHA256 with per-device refresh rotation, pluggable password hashing (BCrypt default / Argon2id), TOTP MFA, login lockout, cache-backed token revocation, optional Auth0 (RS256 / JWKS + Management API), and **external identity token exchange** (Google, Apple, Facebook, Microsoft). Uses [`StangaNetLib.Caching`](https://github.com/StangaNet/StangaNetLib.Caching) for the revocation blacklist and optionally [`StangaNetLib.Resilience`](https://github.com/StangaNet/StangaNetLib.Resilience) for Auth0 Management HTTP calls. Auth0 Management and external identity methods return `Result` / `Result<T>` from [`StangaNetLib.Core`](https://github.com/StangaNet/StangaNetLib.Core).
@@ -30,7 +30,7 @@ The package is hosted on **GitHub Packages** (pulls Caching / Resilience / Core 
 
 ```xml
 <!-- .csproj -->
-<PackageReference Include="StangaNetLib.Auth" Version="1.2.1" />
+<PackageReference Include="StangaNetLib.Auth" Version="2.0.0" />
 ```
 
 ## Supported frameworks

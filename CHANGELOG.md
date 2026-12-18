@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [2.0.0] - 2026-12-18
+
+### Removed
+- **Breaking:** drop the `net8.0` and `net9.0` target frameworks — .NET 8 and .NET 9 reached end of support on 2026-11-10. Projects on .NET 8/9 can keep using 1.2.1; the 1.x line is deprecated and receives no further updates.
+
+### Changed
+- Target `net10.0` and `net11.0`; build with .NET SDK 11. No public API changes.
+- Update dependencies: `StangaNetLib.Caching` 1.0.3 → 2.0.0, `StangaNetLib.Resilience` 1.0.2 → 2.0.0.
+- Update test dependencies.
+
 ## [1.2.1] - 2026-12-18
 
 ### Security
@@ -61,7 +71,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Depends on `StangaNetLib.Caching` 1.0.0 and `StangaNetLib.Resilience` 1.0.0; Microsoft.Extensions.* pinned to 8.x.
 - CI via shared StangaNet reusable workflow (push / PR / manual; publish outside PRs).
 
-[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.1.0...v1.1.1
