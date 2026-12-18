@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <AssemblyName>StangaNetLib.Auth</AssemblyName>
     <RootNamespace>StangaNetLib.Auth</RootNamespace>
     <Version>1.2.1</Version>
@@ -19,9 +19,8 @@
     <PackageReference Include="StangaNetLib.Caching" />
     <PackageReference Include="StangaNetLib.Resilience" />
 
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" VersionOverride="8.*" Condition="'$(TargetFramework)' == 'net8.0'" />
-    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" VersionOverride="9.*" Condition="'$(TargetFramework)' == 'net9.0'" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" VersionOverride="10.*" Condition="'$(TargetFramework)' == 'net10.0'" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" VersionOverride="11.*" Condition="'$(TargetFramework)' == 'net11.0'" />
 
     <PackageReference Include="Microsoft.IdentityModel.Tokens" />
     <PackageReference Include="Microsoft.IdentityModel.Protocols.OpenIdConnect" />

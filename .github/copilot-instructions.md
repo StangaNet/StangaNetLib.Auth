@@ -7,4 +7,4 @@
 - Pipeline: `UseStangaNetLibAuth` after routing (authentication + revocation middleware + authorization).
 - Optional: inject `IResilientExecutor` from `StangaNetLib.Resilience` for Auth0 Management HTTP calls; Facebook Graph client accepts `configureHttpClient` for Polly handlers.
 - Match existing naming, file-scoped namespaces, and EditorConfig / Roslyn conventions.
-- Tests use xUnit v3 + FluentAssertions; cover `net8.0`, `net9.0`, and `net10.0` when changing shared behavior.
+- Tests use xUnit v3 + FluentAssertions; cover `net10.0` and `net11.0` when changing shared behavior.

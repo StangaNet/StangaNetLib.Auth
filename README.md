@@ -2,7 +2,7 @@
 
 [![.NET CI](https://github.com/StangaNet/StangaNetLib.Auth/actions/workflows/main.yml/badge.svg)](https://github.com/StangaNet/StangaNetLib.Auth/actions/workflows/main.yml)
 ![NuGet](https://img.shields.io/badge/nuget-1.2.1-blue)
-![.NET](https://img.shields.io/badge/.NET-8.0%20%7C%209.0%20%7C%2010.0-512BD4)
+![.NET](https://img.shields.io/badge/.NET-10.0%20%7C%2011.0-512BD4)
 
 JWT authentication for ASP.NET Core: self-hosted HMAC-SHA256 with per-device refresh rotation, pluggable password hashing (BCrypt default / Argon2id), TOTP MFA, login lockout, cache-backed token revocation, optional Auth0 (RS256 / JWKS + Management API), and **external identity token exchange** (Google, Apple, Facebook, Microsoft). Uses [`StangaNetLib.Caching`](https://github.com/StangaNet/StangaNetLib.Caching) for the revocation blacklist and optionally [`StangaNetLib.Resilience`](https://github.com/StangaNet/StangaNetLib.Resilience) for Auth0 Management HTTP calls. Auth0 Management and external identity methods return `Result` / `Result<T>` from [`StangaNetLib.Core`](https://github.com/StangaNet/StangaNetLib.Core).
 
@@ -12,7 +12,7 @@ JWT authentication for ASP.NET Core: self-hosted HMAC-SHA256 with per-device ref
 - **Domain-centric**: tokens, passwords, MFA, lockout, revocation, Auth0, and external IdPs as capabilities.
 - **Functional failures**: Auth0 Management API and external identity validation map to `Result` / `Result<T>`.
 - **Pluggable storage / hasher**: `IRefreshTokenRepository`; `IPasswordHasher` via `TryAdd` / `AddStangaNetLibAuthArgon2id`.
-- **Modern .NET**: `net8.0` / `net9.0` / `net10.0` with ASP.NET Core authentication middleware.
+- **Modern .NET**: `net10.0` / `net11.0` with ASP.NET Core authentication middleware.
 - **Token exchange**: clients send Google/Apple/Microsoft ID tokens or Facebook access tokens; the library verifies them and returns `ExternalIdentity` — your app maps to a local user and issues StangaNet JWTs.
 
 ## Installation
@@ -32,6 +32,15 @@ The package is hosted on **GitHub Packages** (pulls Caching / Resilience / Core 
 <!-- .csproj -->
 <PackageReference Include="StangaNetLib.Auth" Version="1.2.1" />
 ```
+
+## Supported frameworks
+
+| Package version | Target frameworks | Status |
+|---|---|---|
+| 2.x | `net10.0`, `net11.0` | Active |
+| 1.x (last: 1.2.1) | `net8.0`, `net9.0`, `net10.0` | Deprecated — no further updates, including security fixes |
+
+.NET 8 and .NET 9 reached end of support on November 10, 2026. Projects that still target them can keep using `StangaNetLib.Auth` 1.2.1; every new release targets .NET 10 and .NET 11 only.
 
 See [CHANGELOG.md](./CHANGELOG.md) for release history.
 
@@ -132,7 +141,7 @@ Account linking and user persistence stay in the consuming application.
 
 On push/PR to `main` and `workflow_dispatch`, the shared StangaNet workflow:
 
-1. Restores, builds, and tests on .NET 8 and .NET 9
+1. Restores, builds, and tests on .NET 10 and .NET 11
 2. Packs the NuGet package (with symbols)
 3. Publishes to GitHub Packages outside pull requests
 4. Uploads the `.nupkg` as a build artifact
