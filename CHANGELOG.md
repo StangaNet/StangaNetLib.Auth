@@ -8,6 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [1.2.1] - 2026-12-18
+
+### Security
+- Pin transitive `Microsoft.Bcl.Cryptography` to 10.0.16 (GHSA-jhxf-6qff-p2jg).
+
+### Changed
+- Update dependencies: `BCrypt.Net-Next` 4.2.0 → 4.2.1, `Microsoft.IdentityModel.Protocols.OpenIdConnect` 8.23.0 → 8.25.0, `Microsoft.IdentityModel.Tokens` 8.23.0 → 8.25.0, `Otp.NET` 1.4.0 → 1.4.1, `StangaNetLib.Caching` 1.0.1 → 1.0.3, `StangaNetLib.Resilience` 1.0.0 → 1.0.2, `System.IdentityModel.Tokens.Jwt` 8.23.0 → 8.25.0.
+- Update test dependencies and align repository tooling (EditorConfig, .gitattributes, .gitignore, Directory.Build.props).
+
 ## [1.2.0] - 2026-10-23
 
 ### Added
@@ -52,7 +61,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Depends on `StangaNetLib.Caching` 1.0.0 and `StangaNetLib.Resilience` 1.0.0; Microsoft.Extensions.* pinned to 8.x.
 - CI via shared StangaNet reusable workflow (push / PR / manual; publish outside PRs).
 
-[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.0.1...v1.1.0
