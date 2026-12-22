@@ -203,6 +203,31 @@ public static class ServiceCollectionExtensions
     }
 
     /// <summary>
+    /// Replaces the password hasher with Argon2id while still accepting existing BCrypt hashes produced by the
+    /// default <see cref="PasswordHasher"/>. <see cref="IPasswordHasher.NeedsRehash(string)"/> returns
+    /// <see langword="true"/> for BCrypt hashes, so they are upgraded to Argon2id at the next successful login.
+    /// Call after <see cref="AddStangaNetLibAuth"/> or <see cref="AddStangaNetLibAuth0"/>.
+    /// </summary>
+    /// <param name="services">The service collection.</param>
+    /// <param name="configuration">Optional configuration bound from <see cref="Argon2idSettings.SectionName"/>.</param>
+    /// <param name="configure">Optional Argon2id settings override.</param>
+    /// <returns>The same <see cref="IServiceCollection"/> for chaining.</returns>
+    public static IServiceCollection AddStangaNetLibAuthArgon2idMigratingFromBCrypt(
+        this IServiceCollection services,
+        IConfiguration? configuration = null,
+        Action<Argon2idSettings>? configure = null)
+    {
+        services.AddStangaNetLibAuthArgon2id(configuration, configure);
+
+        services.RemoveAll<IPasswordHasher>();
+        services.AddSingleton<Argon2idPasswordHasher>();
+        services.AddSingleton<IPasswordHasher>(sp => new MigratingPasswordHasher(
+            sp.GetRequiredService<Argon2idPasswordHasher>(),
+            new PasswordHasher()));
+        return services;
+    }
+
+    /// <summary>
     /// Registers <see cref="ITotpService"/> for RFC 6238 TOTP MFA and recovery codes.
     /// </summary>
     public static IServiceCollection AddStangaNetLibAuthTotp(

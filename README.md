@@ -59,7 +59,7 @@ The 2.x line is an experimental environment: Semantic Versioning is respected, b
 | `StangaNetLib.Auth.Settings` | `JwtSettings`, `Argon2idSettings`, `TotpSettings`, `LoginLockoutSettings`, `Auth0Settings`, … | Configuration |
 | `StangaNetLib.Auth.Services` | JWT / BCrypt / Argon2id / TOTP / lockout / Auth0 / external IdPs | Implementations |
 | `StangaNetLib.Auth.Middleware` | `TokenRevocationMiddleware` | Per-request jti blacklist |
-| `StangaNetLib.Auth.Extensions` | `AddStangaNetLibAuth`, `AddStangaNetLibAuthSelfHosted`, `AddStangaNetLibAuthArgon2id`, … | DI / pipeline |
+| `StangaNetLib.Auth.Extensions` | `AddStangaNetLibAuth`, `AddStangaNetLibAuthSelfHosted`, `AddStangaNetLibAuthArgon2id`, `AddStangaNetLibAuthArgon2idMigratingFromBCrypt`, … | DI / pipeline |
 
 ## Project Structure
 
@@ -92,6 +92,34 @@ builder.Services.AddStangaNetLibAuthInMemoryTokenStore(); // replace in producti
 app.UseRouting();
 app.UseStangaNetLibAuth();
 ```
+
+## Custom claims
+
+The access token carries `sub`, `email`, `role`, `device_id` and `jti`. Add application-specific claims (a tenant id, a security stamp, a "password change required" flag) with the `additionalClaims` overload:
+
+```csharp
+var token = jwt.GenerateAccessToken(userId, email, roles, deviceId,
+[
+    new Claim("tenant_id", tenantId.ToString()),
+    new Claim("security_stamp", user.SecurityStamp),
+]);
+```
+
+Claims the generator sets itself (`sub`, `email`, `role`, `device_id`, `jti`, `iss`, `aud`, `exp`, `nbf`, `iat`) are rejected with `ArgumentException`. The overload is a default interface method: custom `IJwtTokenGenerator` implementations keep compiling and throw `NotSupportedException` until they implement it.
+
+## Password hash upgrades
+
+`IPasswordHasher.NeedsRehash(hash)` tells you when a stored hash should be replaced: the built-in hashers return `true` for hashes from another algorithm and for hashes made with weaker parameters than the current settings (Argon2id memory, iterations, parallelism, salt or hash length; BCrypt work factor below 11). Check it after a successful login:
+
+```csharp
+if (!hasher.Verify(password, user.PasswordHash))
+    return Unauthorized();
+
+if (hasher.NeedsRehash(user.PasswordHash))
+    user.PasswordHash = hasher.Hash(password); // then save the user
+```
+
+To move from the default BCrypt hasher to Argon2id without forcing password resets, register `AddStangaNetLibAuthArgon2idMigratingFromBCrypt(configuration)` instead of `AddStangaNetLibAuthArgon2id`. It installs a `MigratingPasswordHasher`: new hashes are Argon2id, existing BCrypt hashes still verify and report `NeedsRehash = true`, so each account moves to Argon2id at its next login. Compose your own with `new MigratingPasswordHasher(primary, legacy1, legacy2, ...)`.
 
 ## External identity providers (token exchange)
 

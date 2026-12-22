@@ -54,6 +54,24 @@ public sealed class Argon2idPasswordHasher : IPasswordHasher
         return CryptographicOperations.FixedTimeEquals(actual, expected);
     }
 
+    /// <summary>
+    /// Returns <see langword="true"/> when <paramref name="hash"/> is not an Argon2id PHC string, or was produced
+    /// with less memory, fewer iterations, lower parallelism, or a shorter salt or hash than the current settings.
+    /// </summary>
+    /// <param name="hash">The stored password hash.</param>
+    public bool NeedsRehash(string hash)
+    {
+        if (string.IsNullOrEmpty(hash)
+            || !TryParsePhc(hash, out var memoryKb, out var iterations, out var parallelism, out var salt, out var stored))
+            return true;
+
+        return memoryKb < _settings.MemorySizeKb
+            || iterations < _settings.Iterations
+            || parallelism < _settings.DegreeOfParallelism
+            || salt.Length < _settings.SaltLengthBytes
+            || stored.Length < _settings.HashLengthBytes;
+    }
+
     private static byte[] ComputeHash(
         string password,
         byte[] salt,
