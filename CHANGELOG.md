@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 
+## [2.1.0] - 2026-12-22
+
+### Added
+- `IJwtTokenGenerator.GenerateAccessToken(userId, email, roles, deviceId, additionalClaims)` for application-specific claims; claims the generator sets itself (`sub`, `email`, `role`, `device_id`, `jti`, `iss`, `aud`, `exp`, `nbf`, `iat`) are rejected. Default interface method: custom implementations keep compiling and throw `NotSupportedException` until they implement it.
+- `IPasswordHasher.NeedsRehash(hash)` (default interface method returning `false`). `PasswordHasher` returns `true` for non-BCrypt hashes and work factors below 11; `Argon2idPasswordHasher` for non-Argon2id hashes and parameters weaker than `Argon2idSettings`.
+- `MigratingPasswordHasher`: hashes with a primary hasher, verifies legacy hashes too, and reports them as needing a rehash.
+- `AddStangaNetLibAuthArgon2idMigratingFromBCrypt` registers Argon2id while still accepting existing BCrypt hashes.
+
 ## [2.0.0] - 2026-12-18
 
 ### Removed
@@ -71,7 +79,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Depends on `StangaNetLib.Caching` 1.0.0 and `StangaNetLib.Resilience` 1.0.0; Microsoft.Extensions.* pinned to 8.x.
 - CI via shared StangaNet reusable workflow (push / PR / manual; publish outside PRs).
 
-[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.1...v2.0.0
 [1.2.1]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/StangaNet/StangaNetLib.Auth/compare/v1.1.1...v1.2.0
