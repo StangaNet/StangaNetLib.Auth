@@ -18,6 +18,14 @@ public sealed class JwtTokenGenerator : IJwtTokenGenerator
 {
     private static readonly JwtSecurityTokenHandler _handler = new();
 
+    // Claims set by the generator (or by JwtSecurityToken) that callers must not supply or override.
+    private static readonly HashSet<string> ReservedClaims = new(StringComparer.Ordinal)
+    {
+        JwtClaims.UserId, JwtClaims.Email, JwtClaims.Role, JwtClaims.DeviceId, JwtClaims.TokenId,
+        JwtRegisteredClaimNames.Iss, JwtRegisteredClaimNames.Aud, JwtRegisteredClaimNames.Exp,
+        JwtRegisteredClaimNames.Nbf, JwtRegisteredClaimNames.Iat,
+    };
+
     private readonly JwtSettings                _settings;
     private readonly SigningCredentials         _signingCredentials;
     private readonly TokenValidationParameters  _validationParams;
@@ -45,7 +53,25 @@ public sealed class JwtTokenGenerator : IJwtTokenGenerator
 
     /// <inheritdoc />
     public string GenerateAccessToken(string userId, string email, IEnumerable<string> roles, string deviceId)
+        => GenerateAccessToken(userId, email, roles, deviceId, []);
+
+    /// <inheritdoc />
+    public string GenerateAccessToken(
+        string userId,
+        string email,
+        IEnumerable<string> roles,
+        string deviceId,
+        IEnumerable<Claim> additionalClaims)
     {
+        ArgumentNullException.ThrowIfNull(roles);
+        ArgumentNullException.ThrowIfNull(additionalClaims);
+
+        var extra = additionalClaims.ToList();
+        var reserved = extra.FirstOrDefault(c => ReservedClaims.Contains(c.Type));
+        if (reserved is not null)
+            throw new ArgumentException(
+                $"The '{reserved.Type}' claim is set by the token generator and cannot be supplied.", nameof(additionalClaims));
+
         var claims = new List<Claim>
         {
             new(JwtClaims.UserId,   userId),
@@ -56,6 +82,8 @@ public sealed class JwtTokenGenerator : IJwtTokenGenerator
 
         foreach (var role in roles)
             claims.Add(new Claim(JwtClaims.Role, role));
+
+        claims.AddRange(extra);
 
         var token = new JwtSecurityToken(
             issuer:             _settings.Issuer,
